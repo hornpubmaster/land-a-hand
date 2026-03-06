@@ -13,13 +13,13 @@ services:
 #    container_name: kafka
 #    image: apache/kafka:4.1.1
 
-  provider:
-    container_name: provider-service
+  catalog:
+    container_name: catalog-service
     depends_on:
       - db
 #      - kafka
-    build: ./provider-service
+    build: ./catalog-service
     develop:
       watch:
         - action: rebuild
-          path: ./provider-service
+          path: ./catalog-service

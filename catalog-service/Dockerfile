@@ -1,10 +1,10 @@
 FROM golang:1.25.6-alpine3.23
-WORKDIR /usr/src/provider-service
+WORKDIR /usr/src/catalog-service
 
 COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN go build -v -o /usr/local/bin/provider-service ./cmd/provider-service
+RUN go build -v -o /usr/local/bin/catalog-service ./cmd/catalog-service
 
-CMD ["provider-service"]
+CMD ["catalog-service"]

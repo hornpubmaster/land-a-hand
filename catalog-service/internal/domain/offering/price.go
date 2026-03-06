@@ -2,6 +2,7 @@ package offering
 
 import (
 	"errors"
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -49,4 +50,16 @@ func ParsePrice(price string) (Price, error) {
 		whole:  uint32(whole),
 		kopeks: uint8(kopeks),
 	}, nil
+}
+
+func (p Price) Whole() uint32 {
+	return p.whole
+}
+
+func (p Price) Kopeks() uint8 {
+	return p.kopeks
+}
+
+func (p Price) String() string {
+	return fmt.Sprintf("%d.%02d", p.whole, p.kopeks)
 }
