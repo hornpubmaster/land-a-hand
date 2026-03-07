@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option go_package = "provider-service/proto/catalog/v1;catalogv1";
+
+service CatalogService {
+  rpc CreateProvider(CreateProviderRequest) returns (CreateProviderResponse);
+  rpc GetProvider(GetProviderRequest) returns (GetProviderResponse);
+
+  rpc CreateOffering(CreateOfferingRequest) returns (CreateOfferingResponse);
+  rpc ListOfferings(ListOfferingsRequest) returns (ListOfferingsResponse);
+
+  rpc CreateWorkflowTemplate(CreateWorkflowTemplateRequest) returns (CreateWorkflowTemplateResponse);
+  rpc ListWorkflowTemplates(ListWorkflowTemplatesRequest) returns (ListWorkflowTemplatesResponse);
+}
+
+message Provider {
+  string id = 1;
+  string name = 2;
+}
+
+message Offering {
+  string id = 1;
+  string provider_id = 2;
+  string name = 3;
+  string price = 4; // Decimal string, e.g. "1500.50"
+}
+
+message WorkflowTemplate {
+  string id = 1;
+  string offering_id = 2;
+  string code = 3;
+  string name = 4;
+}
+
+message CreateProviderRequest {
+  string name = 1;
+}
+
+message CreateProviderResponse {
+  Provider provider = 1;
+}
+
+message GetProviderRequest {
+  string id = 1;
+}
+
+message GetProviderResponse {
+  Provider provider = 1;
+}
+
+message CreateOfferingRequest {
+  string provider_id = 1;
+  string name = 2;
+  string price = 3; // Decimal string, e.g. "999.99"
+}
+
+message CreateOfferingResponse {
+  Offering offering = 1;
+}
+
+message ListOfferingsRequest {
+  string provider_id = 1;
+}
+
+message ListOfferingsResponse {
+  repeated Offering offerings = 1;
+}
+
+message CreateWorkflowTemplateRequest {
+  string offering_id = 1;
+  string code = 2;
+  string name = 3;
+}
+
+message CreateWorkflowTemplateResponse {
+  WorkflowTemplate template = 1;
+}
+
+message ListWorkflowTemplatesRequest {
+  string offering_id = 1;
+}
+
+message ListWorkflowTemplatesResponse {
+  repeated WorkflowTemplate templates = 1;
+}

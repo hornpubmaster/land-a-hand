@@ -21,8 +21,9 @@ type Commands struct {
 }
 
 type Queries struct {
-	GetProvider   *query.GetProviderHandler
-	ListOfferings *query.ListOfferingsHandler
+	GetProvider           *query.GetProviderHandler
+	ListOfferings         *query.ListOfferingsHandler
+	ListWorkflowTemplates *query.ListWorkflowTemplatesHandler
 }
 
 type App struct {
@@ -59,8 +60,9 @@ func New(ctx context.Context) (*App, error) {
 			CreateWorkflowTemplate: command.NewCreateWorkflowTemplateHandler(offeringRepo, workflowRepo),
 		},
 		Queries: Queries{
-			GetProvider:   query.NewGetProviderHandler(providerRepo),
-			ListOfferings: query.NewListOfferingsHandler(offeringRepo),
+			GetProvider:           query.NewGetProviderHandler(providerRepo),
+			ListOfferings:         query.NewListOfferingsHandler(offeringRepo),
+			ListWorkflowTemplates: query.NewListWorkflowTemplatesHandler(workflowRepo),
 		},
 	}, nil
 }
