@@ -23,3 +23,13 @@ services:
       watch:
         - action: rebuild
           path: ./catalog-service
+
+  order:
+    container_name: order-service
+    depends_on:
+      - db
+    build: ./order-service
+    develop:
+      watch:
+        - action: rebuild
+          path: ./order-service

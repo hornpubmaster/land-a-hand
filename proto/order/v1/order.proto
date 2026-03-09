@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package order.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "order-service/proto/order/v1;orderv1";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+  rpc ListOrdersByCustomer(ListOrdersByCustomerRequest) returns (ListOrdersByCustomerResponse);
+  rpc AdvanceOrderStatus(AdvanceOrderStatusRequest) returns (AdvanceOrderStatusResponse);
+  rpc ListOrderStatusHistory(ListOrderStatusHistoryRequest) returns (ListOrderStatusHistoryResponse);
+}
+
+message WorkflowStatus {
+  int32 position = 1;
+  string code = 2;
+  string name = 3;
+}
+
+message OrderStatusHistoryItem {
+  int32 position = 1;
+  string code = 2;
+  string name = 3;
+  google.protobuf.Timestamp changed_at = 4;
+}
+
+message Order {
+  string id = 1;
+  string customer_id = 2;
+  string provider_id = 3;
+  string offering_id = 4;
+  int32 current_position = 5;
+  WorkflowStatus current_status = 6;
+  repeated WorkflowStatus workflow_statuses = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message CreateOrderRequest {
+  string customer_id = 1;
+  string provider_id = 2;
+  string offering_id = 3;
+  repeated WorkflowStatus workflow_statuses = 4;
+}
+
+message CreateOrderResponse {
+  Order order = 1;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}
+
+message ListOrdersByCustomerRequest {
+  string customer_id = 1;
+}
+
+message ListOrdersByCustomerResponse {
+  repeated Order orders = 1;
+}
+
+message AdvanceOrderStatusRequest {
+  string order_id = 1;
+}
+
+message AdvanceOrderStatusResponse {
+  Order order = 1;
+}
+
+message ListOrderStatusHistoryRequest {
+  string order_id = 1;
+}
+
+message ListOrderStatusHistoryResponse {
+  repeated OrderStatusHistoryItem items = 1;
+}
